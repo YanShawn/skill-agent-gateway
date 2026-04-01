@@ -31,7 +31,7 @@ Superpowers 继续正常工作。网关是纯增量层。
 
 ```bash
 # 克隆
-git clone https://github.com/<your-username>/skill-agent-gateway.git
+git clone https://github.com/YanShawn/skill-agent-gateway.git
 cd skill-agent-gateway
 
 # 一键安装（创建虚拟环境、安装依赖、构建索引）

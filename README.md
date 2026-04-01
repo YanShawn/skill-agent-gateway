@@ -33,7 +33,7 @@ and Superpowers continue working unchanged. The gateway is a purely additive lay
 
 ```bash
 # Clone
-git clone https://github.com/<your-username>/skill-agent-gateway.git
+git clone https://github.com/YanShawn/skill-agent-gateway.git
 cd skill-agent-gateway
 
 # Setup (creates venv, installs deps, builds index)
