@@ -1,0 +1,159 @@
+{
+  "categories": {
+    "development": {
+      "label": "开发工具 / Development",
+      "label_en": "Development Tools",
+      "description": "编码标准、代码质量、格式化、构建工具",
+      "keywords": [
+        "code", "coding", "standards", "format", "lint", "build", "compile",
+        "implement", "feature", "develop", "编码", "开发", "构建",
+        "coding-standards", "plankton", "confidence", "brainstorming"
+      ]
+    },
+    "architecture": {
+      "label": "架构设计 / Architecture",
+      "label_en": "Architecture & Design",
+      "description": "系统设计、后端、前端、数据库模式、API 设计",
+      "keywords": [
+        "architect", "design", "system", "backend", "frontend", "database",
+        "pattern", "api", "schema", "migration", "postgres", "clickhouse",
+        "django", "laravel", "springboot", "ktor", "express", "nextjs",
+        "架构", "设计", "后端", "前端", "数据库"
+      ]
+    },
+    "testing": {
+      "label": "测试 / Testing",
+      "label_en": "Testing & TDD",
+      "description": "TDD、单元测试、集成测试、E2E 测试、覆盖率",
+      "keywords": [
+        "test", "tdd", "e2e", "playwright", "coverage", "unit", "integration",
+        "pytest", "junit", "kotest", "googletest", "qa", "quality",
+        "测试", "验证", "断言"
+      ]
+    },
+    "review": {
+      "label": "代码审查 / Review",
+      "label_en": "Code Review & Quality",
+      "description": "代码审查、安全审查、质量检查、重构",
+      "keywords": [
+        "review", "reviewer", "audit", "refactor", "clean", "simplif",
+        "slop", "dead-code", "审查", "审计", "重构", "清理"
+      ]
+    },
+    "security": {
+      "label": "安全 / Security",
+      "label_en": "Security",
+      "description": "安全审计、漏洞检测、合规检查",
+      "keywords": [
+        "security", "vulnerability", "auth", "csrf", "xss", "injection",
+        "secret", "encrypt", "安全", "漏洞", "加密"
+      ]
+    },
+    "research": {
+      "label": "研究 / Research",
+      "label_en": "Research & Search",
+      "description": "网络搜索、深度研究、文档查询、信息收集",
+      "keywords": [
+        "search", "research", "web", "fetch", "scrape", "browse", "exa",
+        "deep-research", "market", "analysis", "搜索", "研究", "查询",
+        "联网", "网页", "last30", "source-verifier", "defuddle", "agent-reach"
+      ]
+    },
+    "communication": {
+      "label": "沟通写作 / Communication",
+      "label_en": "Writing & Communication",
+      "description": "技术文档、文章写作、内容创作、社交媒体",
+      "keywords": [
+        "write", "article", "content", "blog", "newsletter", "social",
+        "email", "post", "thread", "crosspost", "investor", "outreach",
+        "pitch", "documentation", "doc", "writing", "写作", "文档", "文章",
+        "邮件", "内容"
+      ]
+    },
+    "devops": {
+      "label": "运维部署 / DevOps",
+      "label_en": "DevOps & Deployment",
+      "description": "CI/CD、Docker、部署、Git 工作流",
+      "keywords": [
+        "deploy", "docker", "ci", "cd", "pipeline", "container", "git",
+        "worktree", "branch", "release", "commit", "部署", "运维", "容器"
+      ]
+    },
+    "orchestration": {
+      "label": "编排调度 / Orchestration",
+      "label_en": "Agent Orchestration",
+      "description": "多代理协调、任务编排、并行执行、工作流管理",
+      "keywords": [
+        "orchestrat", "agent", "parallel", "dispatch", "team", "swarm",
+        "autopilot", "ralph", "ultrawork", "loop", "pipeline", "plan",
+        "编排", "调度", "并行", "任务"
+      ]
+    },
+    "lark": {
+      "label": "飞书 / Lark",
+      "label_en": "Lark (Feishu)",
+      "description": "飞书文档、日历、通讯录、即时通讯、任务、知识库",
+      "keywords": [
+        "lark", "feishu", "飞书", "日历", "文档", "通讯录", "群聊",
+        "calendar", "contact", "im", "wiki", "task", "sheet", "base",
+        "minutes", "whiteboard", "mail", "workflow", "drive"
+      ]
+    },
+    "language": {
+      "label": "编程语言 / Languages",
+      "label_en": "Language-Specific",
+      "description": "Python、Go、Rust、Java、Kotlin、Swift、C++、Perl 等语言专属模式",
+      "keywords": [
+        "python", "golang", "rust", "java", "kotlin", "swift", "cpp",
+        "perl", "typescript", "javascript", "flutter", "dart", "android",
+        "ios", "swiftui", "compose", "coroutine", "jpa", "exposed"
+      ]
+    },
+    "platform": {
+      "label": "平台工具 / Platforms",
+      "label_en": "Platform Tools",
+      "description": "Obsidian、GitHub、X/Twitter、MCP 服务器、视频编辑",
+      "keywords": [
+        "obsidian", "github", "twitter", "x-api", "mcp", "video",
+        "remotion", "fal", "nutrient", "videodb", "canvas", "slide",
+        "平台", "工具"
+      ]
+    },
+    "planning": {
+      "label": "规划管理 / Planning",
+      "label_en": "Planning & Management",
+      "description": "任务规划、蓝图设计、需求分析、项目管理",
+      "keywords": [
+        "plan", "blueprint", "requirement", "manage", "session", "project",
+        "executing", "finishing", "规划", "计划", "需求", "管理",
+        "ralplan", "planning-with-files"
+      ]
+    },
+    "learning": {
+      "label": "学习教育 / Learning",
+      "label_en": "Learning & Teaching",
+      "description": "教程、指导、知识学习、技能提升",
+      "keywords": [
+        "learn", "teach", "guide", "mentor", "socratic", "tutorial",
+        "学习", "教学", "指导"
+      ]
+    },
+    "business": {
+      "label": "商业领域 / Business",
+      "label_en": "Business & Domain",
+      "description": "供应链、物流、能源、质量管理等垂直行业",
+      "keywords": [
+        "logistics", "carrier", "customs", "trade", "inventory", "demand",
+        "energy", "procurement", "production", "schedule", "quality",
+        "nonconformance", "returns", "reverse", "healthcare", "business",
+        "商业", "物流", "供应链"
+      ]
+    },
+    "other": {
+      "label": "其他 / Other",
+      "label_en": "Other",
+      "description": "未分类或通用工具",
+      "keywords": []
+    }
+  }
+}

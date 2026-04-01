@@ -1,0 +1,25 @@
+{
+  "skill_dirs": [
+    "~/.claude/skills",
+    "~/.claude/.agents/skills",
+    "~/.claude/.cursor/skills",
+    "~/.cursor/skills-cursor",
+    "~/.codex/skills",
+    "~/.agents/skills"
+  ],
+  "agent_dirs": [
+    "~/.claude/agents"
+  ],
+  "plugin_dirs": [
+    "~/.claude/plugins/cache"
+  ],
+  "exclude_patterns": [
+    "*/.venv/*",
+    "*/node_modules/*",
+    "*/__pycache__/*"
+  ],
+  "skip_agent_names": [
+    "README",
+    "MIGRATION_SUMMARY"
+  ]
+}
