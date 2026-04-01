@@ -19,7 +19,7 @@ Zero-impact design: existing frameworks (Cursor <available_skills>, OMC,
 SuperClaude, Superpowers) continue working unchanged.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 import json
 import os
@@ -56,6 +56,7 @@ mcp = FastMCP("Skill Agent Gateway")
 
 _index_cache: Optional[Dict] = None
 _categories_cache: Optional[Dict] = None
+_last_fingerprint: Optional[Dict[str, int]] = None
 
 
 # ═══════════════════════════════════════════════════════════
@@ -251,6 +252,40 @@ def scan_agent_file(path: Path) -> Optional[Dict]:
 
 
 # ═══════════════════════════════════════════════════════════
+#  File Fingerprinting (lightweight change detection)
+# ═══════════════════════════════════════════════════════════
+
+def _compute_fingerprint() -> Dict[str, int]:
+    """Count files in each scanned directory — O(readdir), no content reads."""
+    config = get_config()
+    fp: Dict[str, int] = {}
+
+    for d in config.get("skill_dirs", DEFAULT_SKILL_DIRS):
+        dp = Path(os.path.expanduser(d))
+        if dp.exists():
+            fp[d] = sum(1 for _ in dp.rglob("SKILL.md"))
+
+    for d in config.get("plugin_dirs", DEFAULT_PLUGIN_DIRS):
+        dp = Path(os.path.expanduser(d))
+        if dp.exists():
+            fp[d] = sum(1 for _ in dp.rglob("SKILL.md"))
+
+    for d in config.get("agent_dirs", DEFAULT_AGENT_DIRS):
+        dp = Path(os.path.expanduser(d))
+        if dp.exists():
+            fp[d] = sum(1 for _ in dp.glob("*.md"))
+
+    return fp
+
+
+def _fingerprint_changed(stored: Optional[Dict[str, int]]) -> bool:
+    """Return True when the on-disk file count differs from *stored*."""
+    if stored is None:
+        return True
+    return _compute_fingerprint() != stored
+
+
+# ═══════════════════════════════════════════════════════════
 #  Index Build / Load / Save
 # ═══════════════════════════════════════════════════════════
 
@@ -303,6 +338,7 @@ def build_index() -> Dict:
         "generated_at": datetime.now().isoformat(),
         "total_skills": len(skills),
         "total_agents": len(agents),
+        "file_fingerprint": _compute_fingerprint(),
         "skills": sorted(skills, key=lambda x: x["name"]),
         "agents": sorted(agents, key=lambda x: x["name"]),
     }
@@ -314,20 +350,50 @@ def save_index(index: Dict) -> None:
 
 
 def load_index() -> Dict:
-    global _index_cache
+    """Load index with automatic change detection.
+
+    On every call the on-disk file counts are compared to the stored
+    fingerprint.  If any directory gained or lost files the index is
+    silently rebuilt — no manual ``gateway_rebuild_index`` needed.
+    """
+    global _index_cache, _last_fingerprint
+
     if _index_cache is not None:
+        if not _fingerprint_changed(_last_fingerprint):
+            return _index_cache
+        print("🔄 File change detected — rebuilding index …", file=sys.stderr)
+        _index_cache = build_index()
+        _last_fingerprint = _index_cache.get("file_fingerprint")
+        save_index(_index_cache)
+        print(
+            f"✅ Index refreshed: {_index_cache['total_skills']} skills, "
+            f"{_index_cache['total_agents']} agents",
+            file=sys.stderr,
+        )
         return _index_cache
 
     if INDEX_PATH.exists():
         try:
             with open(INDEX_PATH, encoding="utf-8") as f:
                 _index_cache = json.load(f)
+            stored_fp = _index_cache.get("file_fingerprint")
+            if _fingerprint_changed(stored_fp):
+                print("🔄 Stale index detected — rebuilding …", file=sys.stderr)
+                _index_cache = build_index()
+                save_index(_index_cache)
+                print(
+                    f"✅ Index refreshed: {_index_cache['total_skills']} skills, "
+                    f"{_index_cache['total_agents']} agents",
+                    file=sys.stderr,
+                )
+            _last_fingerprint = _index_cache.get("file_fingerprint")
             return _index_cache
         except (json.JSONDecodeError, OSError):
             pass
 
     print("ℹ️  Index not found — building from disk …", file=sys.stderr)
     _index_cache = build_index()
+    _last_fingerprint = _index_cache.get("file_fingerprint")
     save_index(_index_cache)
     print(
         f"✅ Index built: {_index_cache['total_skills']} skills, "
@@ -611,8 +677,9 @@ def gateway_stats() -> str:
 @mcp.tool()
 def gateway_rebuild_index() -> str:
     """Rebuild the skill/agent index by re-scanning all configured directories."""
-    global _index_cache
+    global _index_cache, _last_fingerprint
     _index_cache = build_index()
+    _last_fingerprint = _index_cache.get("file_fingerprint")
     save_index(_index_cache)
     return (
         f"✅ Index rebuilt!\n"
